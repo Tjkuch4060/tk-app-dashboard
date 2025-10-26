@@ -280,9 +280,11 @@ function renderApps() {
     // Get status class for badge styling
     const statusClass = `status-${app.status.toLowerCase()}`
 
+    const imageUrl = app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&h=1200&fit=crop&q=80'
+
     card.innerHTML = `
       <div class="app-card-inner">
-        <div class="app-cover" style="background-image: url('${app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&h=1200&fit=crop&q=80'}')">
+        <div class="app-cover loading" data-image-url="${imageUrl}">
           <div class="app-tags">
             ${techStackHtml}
             <span class="badge-status ${statusClass}">${app.status}</span>
@@ -324,6 +326,22 @@ function renderApps() {
     })
 
     appsGrid.appendChild(card)
+
+    // Preload image and apply when loaded
+    const coverEl = card.querySelector('.app-cover') as HTMLElement
+    if (coverEl) {
+      const img = new Image()
+      img.onload = () => {
+        coverEl.classList.remove('loading')
+        coverEl.classList.add('loaded')
+        coverEl.style.backgroundImage = `url('${imageUrl}')`
+      }
+      img.onerror = () => {
+        // If image fails to load, remove loading state anyway
+        coverEl.classList.remove('loading')
+      }
+      img.src = imageUrl
+    }
 
     // Observe card for scroll reveal
     cardObserver.observe(card)

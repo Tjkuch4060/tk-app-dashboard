@@ -132,6 +132,34 @@
             }
         }
 
+        /* Animated blur-up text */
+        .hero-heading .word {
+            display: inline-block;
+            margin-right: 0.25em;
+            opacity: 0;
+            filter: blur(10px);
+            animation: blurUp 0.8s ease-out forwards;
+        }
+
+        .hero-heading .word:nth-child(1) { animation-delay: 0.1s; }
+        .hero-heading .word:nth-child(2) { animation-delay: 0.2s; }
+        .hero-heading .word:nth-child(3) { animation-delay: 0.3s; }
+        .hero-heading .word:nth-child(4) { animation-delay: 0.4s; }
+        .hero-heading .word:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes blurUp {
+            from {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
         .hero-text {
             font-size: 18px;
             color: rgba(var(--white), 0.7);
@@ -368,6 +396,30 @@
             overflow: hidden;
         }
 
+        .app-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .app-card:hover::before {
+            opacity: 1;
+        }
+
+        .app-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 24px;
+            background: inherit;
+            opacity: 0;
+            filter: blur(20px);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .app-card:hover::after {
+            opacity: 0.4;
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -438,6 +490,40 @@
             background-size: cover;
             background-position: center;
             background-color: rgba(var(--neutral-800), 1);
+        }
+
+        /* Skeleton loading animation */
+        .app-cover.loading {
+            background: linear-gradient(
+                90deg,
+                rgba(var(--neutral-800), 1) 0%,
+                rgba(var(--neutral-700), 1) 50%,
+                rgba(var(--neutral-800), 1) 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .app-cover.loaded {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
 
         @media (min-width: 640px) {
@@ -929,7 +1015,13 @@
                     <div class="wordmark-dot"></div>
                 </div>
 
-                <h1 class="hero-heading">I build products that ship</h1>
+                <h1 class="hero-heading">
+                    <span class="word">I</span>
+                    <span class="word">build</span>
+                    <span class="word">products</span>
+                    <span class="word">that</span>
+                    <span class="word">ship</span>
+                </h1>
 
                 <p class="hero-text">
                     Tyler is a full-stack developer based in the US. I help build beautiful, usable software fast with AI automation and modern web tech.
