@@ -147,23 +147,26 @@
         }
 
         .hero-heading {
-            font-size: 48px;
+            font-size: 44px;
             font-weight: 900;
-            line-height: 1.05;
+            line-height: 1.1;
             letter-spacing: -0.02em;
             margin-bottom: 16px;
         }
 
         @media (max-width: 640px) {
             .hero-heading {
-                font-size: 36px;
+                font-size: 32px;
             }
         }
 
         /* Animated blur-up text */
         .hero-heading {
+            display: block;
+        }
+
+        .hero-heading .line {
             display: flex;
-            flex-wrap: wrap;
             gap: 0.25em;
         }
 
@@ -1130,11 +1133,15 @@
                 </div>
 
                 <h1 class="hero-heading">
-                    <span class="word">I</span>
-                    <span class="word">build</span>
-                    <span class="word">products</span>
-                    <span class="word">that</span>
-                    <span class="word">ship</span>
+                    <span class="line">
+                        <span class="word">I</span>
+                        <span class="word">build</span>
+                        <span class="word">products</span>
+                    </span>
+                    <span class="line">
+                        <span class="word">that</span>
+                        <span class="word">ship</span>
+                    </span>
                 </h1>
 
                 <p class="hero-text">
