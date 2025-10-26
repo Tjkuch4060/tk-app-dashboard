@@ -220,11 +220,72 @@
             background: var(--color-primary-hover);
         }
 
+        .view-select {
+            padding: var(--space-12) var(--space-16);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background: var(--color-surface);
+            color: var(--color-text);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-select:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .view-select:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .btn-icon-only {
+            background: var(--color-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-12);
+            cursor: pointer;
+            font-size: var(--font-size-lg);
+            transition: all 0.2s;
+            line-height: 1;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon-only:hover {
+            background: var(--color-secondary-hover);
+        }
+
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: var(--space-24);
             margin-bottom: var(--space-32);
+            transition: all 0.3s ease;
+        }
+
+        .apps-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .apps-grid.list-view .app-card {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            max-height: 240px;
+        }
+
+        .apps-grid.list-view .app-cover {
+            height: 100%;
+        }
+
+        .apps-grid.list-view .app-card-content {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
         }
 
         .app-card {
@@ -232,15 +293,28 @@
             border: 1px solid var(--color-card-border);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            transition: all 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             display: flex;
             flex-direction: column;
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .app-card:hover {
             box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
+            transform: translateY(-4px) scale(1.02);
         }
 
         .app-card.hidden {
@@ -676,7 +750,17 @@
             <button class="filter-btn" data-category="AI Tools">AI Tools</button>
             <button class="filter-btn" data-category="E-commerce">E-commerce</button>
             <button class="filter-btn" data-category="Automation">Automation</button>
-            <div style="margin-left: auto; display: flex; gap: 12px;">
+            <div style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
+                <select class="view-select" id="sortSelect">
+                    <option value="default">Sort: Default</option>
+                    <option value="newest">Sort: Newest First</option>
+                    <option value="oldest">Sort: Oldest First</option>
+                    <option value="name">Sort: A-Z</option>
+                    <option value="status">Sort: By Status</option>
+                </select>
+                <button class="btn-icon-only" id="viewToggle" title="Toggle view">
+                    <span id="viewIcon">▦</span>
+                </button>
                 <button class="btn-secondary" id="exportBtn">📥 Export</button>
                 <button class="btn-secondary" id="importBtn">📤 Import</button>
                 <input type="file" id="importFile" accept=".json" style="display: none;">

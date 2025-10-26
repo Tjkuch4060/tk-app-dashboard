@@ -128,10 +128,15 @@ const themeIcon = document.getElementById('themeIcon') as HTMLSpanElement
 const exportBtn = document.getElementById('exportBtn') as HTMLButtonElement
 const importBtn = document.getElementById('importBtn') as HTMLButtonElement
 const importFile = document.getElementById('importFile') as HTMLInputElement
+const sortSelect = document.getElementById('sortSelect') as HTMLSelectElement
+const viewToggle = document.getElementById('viewToggle') as HTMLButtonElement
+const viewIcon = document.getElementById('viewIcon') as HTMLSpanElement
 
 let currentFilter: string = 'all'
 let editingAppId: string | null = null
 let uploadedImageData: string | null = null
+let currentSort: string = 'default'
+let isListView: boolean = false
 
 // Theme management
 const THEME_KEY = 'tk-dashboard-theme'
@@ -197,14 +202,45 @@ function renderApps() {
   if (!appsGrid) return
   appsGrid.innerHTML = ''
 
+  // Update view class
+  if (isListView) {
+    appsGrid.classList.add('list-view')
+  } else {
+    appsGrid.classList.remove('list-view')
+  }
+
   const query = (searchBox?.value || '').toLowerCase()
 
-  const filteredApps = apps.filter((app) => {
+  let filteredApps = apps.filter((app) => {
     const matchesCategory = currentFilter === 'all' || app.category === currentFilter
     const matchesSearch =
       app.name.toLowerCase().includes(query) || app.description.toLowerCase().includes(query)
     return matchesCategory && matchesSearch
   })
+
+  // Apply sorting
+  if (currentSort === 'newest') {
+    filteredApps.sort((a, b) => {
+      const dateA = a.lastUpdated || a.builtDate || ''
+      const dateB = b.lastUpdated || b.builtDate || ''
+      return dateB.localeCompare(dateA)
+    })
+  } else if (currentSort === 'oldest') {
+    filteredApps.sort((a, b) => {
+      const dateA = a.builtDate || a.lastUpdated || ''
+      const dateB = b.builtDate || b.lastUpdated || ''
+      return dateA.localeCompare(dateB)
+    })
+  } else if (currentSort === 'name') {
+    filteredApps.sort((a, b) => a.name.localeCompare(b.name))
+  } else if (currentSort === 'status') {
+    const statusOrder = { 'Live': 1, 'Beta': 2, 'Development': 3 }
+    filteredApps.sort((a, b) => {
+      const orderA = statusOrder[a.status as keyof typeof statusOrder] || 999
+      const orderB = statusOrder[b.status as keyof typeof statusOrder] || 999
+      return orderA - orderB
+    })
+  }
 
   if (filteredApps.length === 0) {
     appsGrid.innerHTML = `
@@ -216,9 +252,11 @@ function renderApps() {
     return
   }
 
-  filteredApps.forEach((app) => {
+  filteredApps.forEach((app, index) => {
     const card = document.createElement('div')
     card.className = 'app-card'
+    // Staggered animation delay
+    card.style.animationDelay = `${index * 0.05}s`
 
     const coverImageHtml = app.coverImage
       ? `<div class="app-cover" style="background-image: url('${app.coverImage}')"></div>`
@@ -559,6 +597,21 @@ function deleteApp(id: string): void {
     renderApps()
   }
 }
+
+// Sorting functionality
+sortSelect?.addEventListener('change', () => {
+  currentSort = sortSelect.value
+  renderApps()
+})
+
+// View toggle functionality
+viewToggle?.addEventListener('click', () => {
+  isListView = !isListView
+  if (viewIcon) {
+    viewIcon.textContent = isListView ? '▢' : '▦'
+  }
+  renderApps()
+})
 
 // Export/Import functionality
 exportBtn?.addEventListener('click', () => {
