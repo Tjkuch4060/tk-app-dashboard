@@ -204,6 +204,8 @@ function renderApps() {
   filteredApps.forEach((app, index) => {
     const card = document.createElement('article')
     card.className = 'app-card'
+    // Add category as data attribute for gradient styling
+    card.setAttribute('data-category', app.category)
     // Staggered animation delay
     card.style.animationDelay = `${index * 0.06}s`
 
@@ -225,11 +227,15 @@ function renderApps() {
          </div>`
       : ''
 
+    // Get status class for badge styling
+    const statusClass = `status-${app.status.toLowerCase()}`
+
     card.innerHTML = `
       <div class="app-card-inner">
         <div class="app-cover" style="background-image: url('${app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&h=1200&fit=crop&q=80'}')">
           <div class="app-tags">
             ${techStackHtml}
+            <span class="badge-status ${statusClass}">${app.status}</span>
           </div>
         </div>
         <div class="app-content-overlay">

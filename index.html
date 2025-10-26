@@ -35,6 +35,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: var(--font-sans);
             background: rgb(var(--neutral-950));
@@ -171,6 +175,34 @@
             .companies-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(var(--white), 0.05);
+            border: 1px solid rgba(var(--white), 0.1);
+            color: rgba(var(--white), 0.7);
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .social-link:hover {
+            background: rgba(var(--white), 0.1);
+            border-color: rgba(var(--white), 0.2);
+            color: rgb(var(--white));
+            transform: translateY(-2px);
         }
 
         /* PROJECTS SECTION */
@@ -347,6 +379,27 @@
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
+        }
+
+        /* Category-specific gradient borders */
+        .app-card[data-category="AI Tools"]::before {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(109, 40, 217, 0.2));
+        }
+
+        .app-card[data-category="E-commerce"]::before {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(37, 99, 235, 0.2));
+        }
+
+        .app-card[data-category="Automation"]::before {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.4), rgba(45, 212, 191, 0.2));
+        }
+
+        .app-card[data-category="Portfolio"]::before {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.4), rgba(16, 185, 129, 0.2));
+        }
+
+        .app-card[data-category="Other"]::before {
+            background: linear-gradient(135deg, rgba(var(--white), 0.15), rgba(var(--white), 0.08));
         }
 
         .app-card-inner {
@@ -545,11 +598,24 @@
 
         .badge-status {
             padding: 6px 12px;
-            background: rgba(var(--teal-500), 0.15);
-            color: rgb(var(--teal-400));
             border-radius: 9999px;
             font-size: 13px;
             font-weight: 500;
+        }
+
+        .badge-status.status-live {
+            background: rgba(16, 185, 129, 0.15);
+            color: rgb(52, 211, 153);
+        }
+
+        .badge-status.status-beta {
+            background: rgba(251, 146, 60, 0.15);
+            color: rgb(251, 191, 36);
+        }
+
+        .badge-status.status-development {
+            background: rgba(59, 130, 246, 0.15);
+            color: rgb(96, 165, 250);
         }
 
         /* MODAL */
@@ -787,6 +853,21 @@
                         <div>AI/ML</div>
                         <div>Vite</div>
                     </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/Tjkuch4060" class="social-link" target="_blank" rel="noopener noreferrer" title="GitHub">
+                        <span>🔗</span>
+                    </a>
+                    <a href="https://linkedin.com/in/tyler-kuchelmeister" class="social-link" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                        <span>💼</span>
+                    </a>
+                    <a href="mailto:your.email@example.com" class="social-link" title="Email">
+                        <span>📧</span>
+                    </a>
+                    <a href="https://twitter.com/your_handle" class="social-link" target="_blank" rel="noopener noreferrer" title="Twitter">
+                        <span>🐦</span>
+                    </a>
                 </div>
             </div>
         </aside>
