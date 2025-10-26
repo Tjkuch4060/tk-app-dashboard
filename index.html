@@ -161,9 +161,13 @@
         }
 
         /* Animated blur-up text */
+        .hero-heading {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25em;
+        }
+
         .hero-heading .word {
-            display: inline-block;
-            margin-right: 0.25em;
             opacity: 0;
             filter: blur(10px);
             animation: blurUp 0.8s ease-out forwards;
