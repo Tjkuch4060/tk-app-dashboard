@@ -250,6 +250,36 @@
             opacity: 0.7;
         }
 
+        .cta-secondary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(var(--white), 0.1);
+            color: rgb(var(--white));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            border: 1px solid rgba(var(--white), 0.2);
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(var(--white), 0.15);
+            border-color: rgba(var(--white), 0.3);
+            transform: scale(1.05);
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
         .companies-section {
             margin-top: 40px;
             padding-top: 32px;
@@ -1148,10 +1178,15 @@
                     Full-stack developer creating high-performance web apps with React, TypeScript, Python, and AI automation. Turning complex ideas into shipping products.
                 </p>
 
-                <button class="cta-button" id="addAppBtnHero">
-                    + Add Project
-                    <span>→</span>
-                </button>
+                <div class="cta-buttons">
+                    <a href="https://cal.com/tyler-kuchelmeister-e0drr4" class="cta-button" target="_blank" rel="noopener noreferrer">
+                        📅 Book a Meeting
+                        <span>→</span>
+                    </a>
+                    <button class="cta-secondary" id="addAppBtnHero">
+                        + Add Project
+                    </button>
+                </div>
 
                 <div class="companies-section">
                     <p class="companies-label">TECH I USE</p>
