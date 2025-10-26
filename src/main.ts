@@ -115,6 +115,7 @@ const appsGrid = document.getElementById('appsGrid') as HTMLDivElement
 const searchBox = document.getElementById('searchBox') as HTMLInputElement
 const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn')
 const addAppBtn = document.getElementById('addAppBtn') as HTMLButtonElement
+const addAppBtnHero = document.getElementById('addAppBtnHero') as HTMLButtonElement
 const addAppModal = document.getElementById('addAppModal') as HTMLDivElement
 const addAppForm = document.getElementById('addAppForm') as HTMLFormElement
 const cancelBtn = document.getElementById('cancelBtn') as HTMLButtonElement
@@ -123,60 +124,15 @@ const coverImageFileInput = document.getElementById('appCoverImageFile') as HTML
 const imagePreview = document.getElementById('imagePreview') as HTMLDivElement
 const previewImg = document.getElementById('previewImg') as HTMLImageElement
 const removeImageBtn = document.getElementById('removeImageBtn') as HTMLButtonElement
-const themeToggle = document.getElementById('themeToggle') as HTMLButtonElement
-const themeIcon = document.getElementById('themeIcon') as HTMLSpanElement
 const exportBtn = document.getElementById('exportBtn') as HTMLButtonElement
 const importBtn = document.getElementById('importBtn') as HTMLButtonElement
 const importFile = document.getElementById('importFile') as HTMLInputElement
 const sortSelect = document.getElementById('sortSelect') as HTMLSelectElement
-const viewToggle = document.getElementById('viewToggle') as HTMLButtonElement
-const viewIcon = document.getElementById('viewIcon') as HTMLSpanElement
 
 let currentFilter: string = 'all'
 let editingAppId: string | null = null
 let uploadedImageData: string | null = null
 let currentSort: string = 'default'
-let isListView: boolean = false
-
-// Theme management
-const THEME_KEY = 'tk-dashboard-theme'
-
-function loadTheme(): void {
-  const savedTheme = localStorage.getItem(THEME_KEY)
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    document.documentElement.classList.add('dark-mode')
-    document.documentElement.classList.remove('light-mode')
-    if (themeIcon) themeIcon.textContent = '☀️'
-  } else {
-    document.documentElement.classList.add('light-mode')
-    document.documentElement.classList.remove('dark-mode')
-    if (themeIcon) themeIcon.textContent = '🌙'
-  }
-}
-
-function toggleTheme(): void {
-  const isDark = document.documentElement.classList.contains('dark-mode')
-
-  if (isDark) {
-    document.documentElement.classList.remove('dark-mode')
-    document.documentElement.classList.add('light-mode')
-    if (themeIcon) themeIcon.textContent = '🌙'
-    localStorage.setItem(THEME_KEY, 'light')
-  } else {
-    document.documentElement.classList.add('dark-mode')
-    document.documentElement.classList.remove('light-mode')
-    if (themeIcon) themeIcon.textContent = '☀️'
-    localStorage.setItem(THEME_KEY, 'dark')
-  }
-}
-
-// Load theme on startup
-loadTheme()
-
-// Theme toggle button
-themeToggle?.addEventListener('click', toggleTheme)
 
 // Helper function to format dates
 function formatDate(dateString: string): string {
@@ -201,13 +157,6 @@ function formatDate(dateString: string): string {
 function renderApps() {
   if (!appsGrid) return
   appsGrid.innerHTML = ''
-
-  // Update view class
-  if (isListView) {
-    appsGrid.classList.add('list-view')
-  } else {
-    appsGrid.classList.remove('list-view')
-  }
 
   const query = (searchBox?.value || '').toLowerCase()
 
@@ -246,73 +195,63 @@ function renderApps() {
     appsGrid.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">📭</div>
-        <p>No apps found. Try adjusting your filters or add a new app.</p>
+        <p>No projects found. Try adjusting your filters or add a new project.</p>
       </div>
     `
     return
   }
 
   filteredApps.forEach((app, index) => {
-    const card = document.createElement('div')
+    const card = document.createElement('article')
     card.className = 'app-card'
     // Staggered animation delay
-    card.style.animationDelay = `${index * 0.05}s`
-
-    const coverImageHtml = app.coverImage
-      ? `<div class="app-cover" style="background-image: url('${app.coverImage}')"></div>`
-      : ''
+    card.style.animationDelay = `${index * 0.06}s`
 
     const techStackHtml = app.techStack && app.techStack.length > 0
-      ? `<div class="tech-stack">
-          ${app.techStack.map(tech => `<span class="tech-badge">${tech}</span>`).join('')}
-         </div>`
+      ? app.techStack.map(tech => `<span class="tech-badge">${tech}</span>`).join('')
       : ''
 
     const repoLinkHtml = app.repoUrl
       ? `<a href="${app.repoUrl}" class="repo-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
            <span>⭐</span>
-           <span>View Source</span>
+           <span>Source</span>
          </a>`
       : ''
 
     const datesHtml = (app.builtDate || app.lastUpdated)
       ? `<div class="app-dates">
-          ${app.builtDate ? `<span class="date-item">📅 Built ${formatDate(app.builtDate)}</span>` : ''}
-          ${app.lastUpdated ? `<span class="date-item">🔄 Updated ${formatDate(app.lastUpdated)}</span>` : ''}
+          ${app.builtDate ? `<span class="date-item">📅 ${formatDate(app.builtDate)}</span>` : ''}
+          ${app.lastUpdated ? `<span class="date-item">🔄 ${formatDate(app.lastUpdated)}</span>` : ''}
          </div>`
       : ''
 
     card.innerHTML = `
-      ${coverImageHtml}
-      <div class="app-card-content">
-        <div class="app-card-header">
-          <div class="app-icon">${app.icon}</div>
-          <div class="app-actions">
-            <button class="btn-icon btn-edit" data-id="${app.id}" title="Edit">✏️</button>
-            <button class="btn-icon btn-delete" data-id="${app.id}" title="Delete">🗑️</button>
+      <div class="app-card-inner">
+        <div class="app-cover" style="background-image: url('${app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop'}')">
+          <div class="app-tags">
+            ${techStackHtml}
           </div>
         </div>
-        <div class="app-title">${app.name}</div>
-        <div class="app-description">${app.description}</div>
-        ${datesHtml}
-        ${techStackHtml}
-        <div class="app-footer">
-          <div class="app-meta">
-            <span class="badge badge-category">${app.category}</span>
-            <span class="badge badge-status">${app.status}</span>
+        <div class="app-content-overlay">
+          <div class="app-content-flex">
+            <div>
+              <h3 class="app-title">${app.name}</h3>
+              <p class="app-subtitle">${app.description}</p>
+              ${datesHtml}
+            </div>
+            <div class="app-actions">
+              <a href="${app.url}" class="case-study-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                View App
+                <span>→</span>
+              </a>
+              ${repoLinkHtml}
+              <button class="btn-icon btn-edit" data-id="${app.id}" title="Edit" onclick="event.stopPropagation()">✏️</button>
+              <button class="btn-icon btn-delete" data-id="${app.id}" title="Delete" onclick="event.stopPropagation()">🗑️</button>
+            </div>
           </div>
-          ${repoLinkHtml}
         </div>
       </div>
     `
-
-    // Click to open app (but not on buttons)
-    card.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement
-      if (!target.closest('.btn-icon')) {
-        window.open(app.url, '_blank', 'noopener,noreferrer')
-      }
-    })
 
     // Edit button
     const editBtn = card.querySelector('.btn-edit')
@@ -344,6 +283,10 @@ filterBtns.forEach((btn) => {
 searchBox?.addEventListener('input', renderApps)
 
 addAppBtn?.addEventListener('click', () => {
+  addAppModal?.classList.add('active')
+})
+
+addAppBtnHero?.addEventListener('click', () => {
   addAppModal?.classList.add('active')
 })
 
@@ -601,15 +544,6 @@ function deleteApp(id: string): void {
 // Sorting functionality
 sortSelect?.addEventListener('change', () => {
   currentSort = sortSelect.value
-  renderApps()
-})
-
-// View toggle functionality
-viewToggle?.addEventListener('click', () => {
-  isListView = !isListView
-  if (viewIcon) {
-    viewIcon.textContent = isListView ? '▢' : '▦'
-  }
   renderApps()
 })
 

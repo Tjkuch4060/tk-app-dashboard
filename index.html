@@ -5,93 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <title>Tyler Kuchelmeister - App Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --color-white: rgba(255, 255, 255, 1);
-            --color-black: rgba(0, 0, 0, 1);
-            --color-cream-50: rgba(252, 252, 249, 1);
-            --color-cream-100: rgba(255, 255, 253, 1);
-            --color-gray-200: rgba(245, 245, 245, 1);
-            --color-gray-300: rgba(167, 169, 169, 1);
-            --color-gray-400: rgba(119, 124, 124, 1);
-            --color-slate-500: rgba(98, 108, 113, 1);
-            --color-brown-600: rgba(94, 82, 64, 1);
-            --color-charcoal-700: rgba(31, 33, 33, 1);
-            --color-charcoal-800: rgba(38, 40, 40, 1);
-            --color-slate-900: rgba(19, 52, 59, 1);
-            --color-teal-300: rgba(50, 184, 198, 1);
-            --color-teal-400: rgba(45, 166, 178, 1);
-            --color-teal-500: rgba(33, 128, 141, 1);
-            --color-teal-600: rgba(29, 116, 128, 1);
-            --color-teal-700: rgba(26, 104, 115, 1);
-            --color-brown-600-rgb: 94, 82, 64;
-            --color-teal-500-rgb: 33, 128, 141;
-            --color-slate-900-rgb: 19, 52, 59;
-            --color-gray-400-rgb: 119, 124, 124;
-            --color-teal-300-rgb: 50, 184, 198;
-            --color-gray-300-rgb: 167, 169, 169;
-            --color-gray-200-rgb: 245, 245, 245;
-            --color-background: var(--color-cream-50);
-            --color-surface: var(--color-cream-100);
-            --color-text: var(--color-slate-900);
-            --color-text-secondary: var(--color-slate-500);
-            --color-primary: var(--color-teal-500);
-            --color-primary-hover: var(--color-teal-600);
-            --color-primary-active: var(--color-teal-700);
-            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
-            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
-            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
-            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
-            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-size-sm: 12px;
-            --font-size-base: 14px;
-            --font-size-lg: 16px;
-            --font-size-xl: 18px;
-            --font-size-2xl: 20px;
-            --font-size-3xl: 24px;
-            --font-size-4xl: 30px;
-            --font-weight-normal: 400;
-            --font-weight-medium: 500;
-            --font-weight-semibold: 550;
-            --font-weight-bold: 600;
-            --space-8: 8px;
-            --space-12: 12px;
-            --space-16: 16px;
-            --space-20: 20px;
-            --space-24: 24px;
-            --space-32: 32px;
-            --radius-base: 8px;
-            --radius-lg: 12px;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root:not(.light-mode) {
-                --color-background: var(--color-charcoal-700);
-                --color-surface: var(--color-charcoal-800);
-                --color-text: var(--color-gray-200);
-                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
-                --color-primary: var(--color-teal-300);
-                --color-primary-hover: var(--color-teal-400);
-                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
-                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
-                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
-                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
-            }
-        }
-
-        :root.dark-mode {
-            --color-background: var(--color-charcoal-700);
-            --color-surface: var(--color-charcoal-800);
-            --color-text: var(--color-gray-200);
-            --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
-            --color-primary: var(--color-teal-300);
-            --color-primary-hover: var(--color-teal-400);
-            --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
-            --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
-            --color-border: rgba(var(--color-gray-400-rgb), 0.3);
-            --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            --neutral-50: 250 250 250;
+            --neutral-100: 245 245 245;
+            --neutral-200: 229 229 229;
+            --neutral-300: 212 212 212;
+            --neutral-400: 163 163 163;
+            --neutral-500: 115 115 115;
+            --neutral-600: 82 82 82;
+            --neutral-700: 64 64 64;
+            --neutral-800: 38 38 38;
+            --neutral-900: 23 23 23;
+            --neutral-950: 10 10 10;
+            --white: 255 255 255;
+            --teal-300: 94 234 212;
+            --teal-400: 45 212 191;
+            --teal-500: 20 184 166;
+            --teal-600: 13 148 136;
+            --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
         }
 
         * {
@@ -101,204 +36,294 @@
         }
 
         body {
-            font-family: var(--font-family-base);
-            background: var(--color-background);
-            color: var(--color-text);
+            font-family: var(--font-sans);
+            background: rgb(var(--neutral-950));
+            color: rgb(var(--white));
             line-height: 1.6;
-            padding: var(--space-24);
+            padding: 16px;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            min-height: calc(100vh - 32px);
         }
 
-        header {
-            margin-bottom: var(--space-32);
+        @media (min-width: 1024px) {
+            .main-container {
+                grid-template-columns: 420px 1fr;
+            }
+        }
+
+        /* HERO SIDEBAR */
+        .hero-sidebar {
+            position: relative;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
-            align-items: flex-start;
-            gap: var(--space-24);
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid rgba(var(--white), 0.1);
+            background: rgba(var(--neutral-900), 0.6);
+            backdrop-filter: blur(20px);
+            padding: 32px;
         }
 
-        .header-content {
-            flex: 1;
+        @media (min-width: 1024px) {
+            .hero-sidebar {
+                position: sticky;
+                top: 16px;
+                height: calc(100vh - 32px);
+            }
         }
 
-        h1 {
-            font-size: var(--font-size-4xl);
-            font-weight: var(--font-weight-bold);
-            margin-bottom: var(--space-8);
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
-        .subtitle {
-            font-size: var(--font-size-lg);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-24);
-        }
-
-        .theme-toggle {
-            background: var(--color-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            padding: var(--space-12);
-            cursor: pointer;
-            font-size: var(--font-size-2xl);
-            transition: all 0.2s;
-            line-height: 1;
-            width: 48px;
-            height: 48px;
+        .wordmark {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
         }
 
-        .theme-toggle:hover {
-            background: var(--color-secondary-hover);
+        .wordmark-text {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .wordmark-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(var(--white), 0.6);
+        }
+
+        .hero-heading {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .hero-heading {
+                font-size: 36px;
+            }
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: rgba(var(--white), 0.7);
+            margin-bottom: 24px;
+            max-width: 42ch;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgb(var(--white));
+            color: rgb(var(--neutral-950));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
             transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(var(--white), 0.2);
+        }
+
+        .companies-section {
+            margin-top: 40px;
+        }
+
+        .companies-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: rgba(var(--white), 0.5);
+            margin-bottom: 12px;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+            color: rgba(var(--white), 0.25);
+        }
+
+        @media (min-width: 640px) {
+            .companies-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* PROJECTS SECTION */
+        .projects-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .controls-sticky {
+            position: sticky;
+            top: 16px;
+            z-index: 10;
+            background: rgba(var(--neutral-950), 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(var(--white), 0.1);
+            padding: 16px;
+            margin-bottom: 0;
         }
 
         .controls {
             display: flex;
-            gap: var(--space-12);
-            margin-bottom: var(--space-32);
+            gap: 12px;
             flex-wrap: wrap;
             align-items: center;
         }
 
         .search-box {
             flex: 1;
-            min-width: 250px;
-            padding: var(--space-12);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            background: var(--color-surface);
-            color: var(--color-text);
-            font-size: var(--font-size-base);
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            background: rgba(var(--neutral-900), 0.6);
+            color: rgb(var(--white));
+            font-size: 14px;
+            font-family: var(--font-sans);
+        }
+
+        .search-box::placeholder {
+            color: rgba(var(--white), 0.5);
         }
 
         .search-box:focus {
-            outline: 2px solid var(--color-primary);
-            border-color: var(--color-primary);
+            outline: 2px solid rgba(var(--teal-400), 0.5);
+            border-color: rgb(var(--teal-400));
         }
 
         .filter-btn {
-            padding: var(--space-12) var(--space-20);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            background: var(--color-surface);
-            color: var(--color-text);
+            padding: 10px 16px;
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            background: rgba(var(--neutral-900), 0.6);
+            color: rgb(var(--white));
             cursor: pointer;
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-medium);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: var(--font-sans);
             transition: all 0.2s;
         }
 
         .filter-btn:hover {
-            background: var(--color-secondary-hover);
+            background: rgba(var(--white), 0.1);
         }
 
         .filter-btn.active {
-            background: var(--color-primary);
-            color: white;
-            border-color: var(--color-primary);
+            background: rgb(var(--teal-500));
+            border-color: rgb(var(--teal-500));
+            color: rgb(var(--neutral-950));
         }
 
         .btn-primary {
-            padding: var(--space-12) var(--space-24);
-            background: var(--color-primary);
-            color: white;
+            padding: 10px 20px;
+            background: rgb(var(--teal-500));
+            color: rgb(var(--neutral-950));
             border: none;
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-medium);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-sans);
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .btn-primary:hover {
-            background: var(--color-primary-hover);
+            background: rgb(var(--teal-400));
+            transform: translateY(-1px);
         }
 
         .view-select {
-            padding: var(--space-12) var(--space-16);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            background: var(--color-surface);
-            color: var(--color-text);
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
+            padding: 10px 14px;
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            background: rgba(var(--neutral-900), 0.6);
+            color: rgb(var(--white));
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font-sans);
             cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .view-select:hover {
-            background: var(--color-secondary-hover);
-        }
-
-        .view-select:focus {
-            outline: 2px solid var(--color-primary);
-            border-color: var(--color-primary);
         }
 
         .btn-icon-only {
-            background: var(--color-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            padding: var(--space-12);
+            padding: 10px;
+            background: rgba(var(--neutral-900), 0.6);
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
             cursor: pointer;
-            font-size: var(--font-size-lg);
+            font-size: 16px;
             transition: all 0.2s;
-            line-height: 1;
-            width: 44px;
-            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
+            width: 40px;
+            height: 40px;
         }
 
         .btn-icon-only:hover {
-            background: var(--color-secondary-hover);
+            background: rgba(var(--white), 0.1);
         }
 
+        .btn-secondary {
+            padding: 10px 16px;
+            background: rgba(var(--neutral-900), 0.6);
+            color: rgb(var(--white));
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(var(--white), 0.1);
+        }
+
+        /* APP CARDS */
         .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: var(--space-24);
-            margin-bottom: var(--space-32);
-            transition: all 0.3s ease;
-        }
-
-        .apps-grid.list-view {
-            grid-template-columns: 1fr;
-        }
-
-        .apps-grid.list-view .app-card {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            max-height: 240px;
-        }
-
-        .apps-grid.list-view .app-cover {
-            height: 100%;
-        }
-
-        .apps-grid.list-view .app-card-content {
-            display: grid;
-            grid-template-rows: auto 1fr auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
         .app-card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-card-border);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            animation: fadeInUp 0.5s ease-out forwards;
+            position: relative;
+            border-radius: 24px;
+            padding: 4px;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: fadeInUp 0.6s ease-out forwards;
             opacity: 0;
+            overflow: hidden;
         }
 
         @keyframes fadeInUp {
@@ -312,95 +337,204 @@
             }
         }
 
-        .app-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-4px) scale(1.02);
+        .app-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(var(--white), 0.1), rgba(var(--white), 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
         }
 
-        .app-card.hidden {
-            display: none;
+        .app-card-inner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 21px;
+            background: rgb(var(--neutral-950));
+            height: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .app-card {
+                height: calc(100vh - 32px);
+            }
+            .app-card-inner {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
         }
 
         .app-cover {
+            position: relative;
             width: 100%;
-            height: 240px;
+            aspect-ratio: 4 / 3;
             background-size: cover;
             background-position: center;
-            background-color: var(--color-secondary);
+            background-color: rgba(var(--neutral-800), 1);
         }
 
-        .app-card-content {
-            padding: var(--space-24);
-            flex: 1;
+        @media (min-width: 640px) {
+            .app-cover {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app-cover {
+                aspect-ratio: auto;
+                flex: 1;
+                height: 100%;
+            }
+        }
+
+        .app-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 30%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        .app-tags {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .tech-badge {
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: rgb(var(--white));
+            border: 1px solid rgba(var(--white), 0.2);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            pointer-events: auto;
+        }
+
+        .app-content-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .app-content-flex {
             display: flex;
             flex-direction: column;
+            gap: 12px;
         }
 
-        .app-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: var(--space-16);
+        @media (min-width: 640px) {
+            .app-content-flex {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .app-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .app-title {
+                font-size: 22px;
+            }
+        }
+
+        .app-subtitle {
+            font-size: 14px;
+            color: rgba(var(--white), 0.7);
         }
 
         .app-actions {
             display: flex;
-            gap: var(--space-8);
-            opacity: 0;
-            transition: opacity 0.2s;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
-        .app-card:hover .app-actions {
-            opacity: 1;
+        .case-study-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(var(--white), 0.1);
+            color: rgb(var(--white));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .case-study-btn:hover {
+            background: rgba(var(--white), 0.2);
         }
 
         .btn-icon {
-            background: transparent;
+            background: rgba(var(--white), 0.1);
             border: none;
-            font-size: var(--font-size-lg);
+            font-size: 16px;
             cursor: pointer;
-            padding: 4px;
-            border-radius: 4px;
+            padding: 8px;
+            border-radius: 50%;
             transition: all 0.2s;
             line-height: 1;
-        }
-
-        .btn-icon:hover {
-            background: var(--color-secondary-hover);
-            transform: scale(1.1);
-        }
-
-        .app-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--color-secondary);
-            border-radius: var(--radius-base);
+            width: 36px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: var(--font-size-2xl);
+            backdrop-filter: blur(10px);
         }
 
-        .app-title {
-            font-size: var(--font-size-xl);
-            font-weight: var(--font-weight-semibold);
-            margin-bottom: var(--space-8);
+        .btn-icon:hover {
+            background: rgba(var(--white), 0.2);
+            transform: scale(1.1);
         }
 
-        .app-description {
-            font-size: var(--font-size-base);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-12);
-            line-height: 1.5;
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(var(--white), 0.1);
+            color: rgb(var(--white));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .repo-link:hover {
+            background: rgba(var(--white), 0.2);
         }
 
         .app-dates {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--space-12);
-            margin-bottom: var(--space-12);
-            font-size: var(--font-size-sm);
-            color: var(--color-text-secondary);
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: rgba(var(--white), 0.6);
         }
 
         .date-item {
@@ -409,76 +543,16 @@
             gap: 4px;
         }
 
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-8);
-            margin-bottom: var(--space-16);
-        }
-
-        .tech-badge {
-            padding: 4px var(--space-12);
-            background: rgba(var(--color-teal-500-rgb), 0.1);
-            color: var(--color-primary);
-            border: 1px solid rgba(var(--color-teal-500-rgb), 0.2);
-            border-radius: 4px;
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.2;
-        }
-
-        .app-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: var(--space-12);
-            margin-top: auto;
-            flex-wrap: wrap;
-        }
-
-        .app-meta {
-            display: flex;
-            gap: var(--space-8);
-            flex-wrap: wrap;
-        }
-
-        .repo-link {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-8);
-            padding: 6px var(--space-12);
-            background: var(--color-secondary);
-            color: var(--color-text);
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
-            transition: all 0.2s;
-            border: 1px solid var(--color-border);
-        }
-
-        .repo-link:hover {
-            background: var(--color-secondary-hover);
-            transform: translateY(-1px);
-        }
-
-        .badge {
-            padding: 4px var(--space-12);
-            border-radius: 12px;
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
-        }
-
-        .badge-category {
-            background: var(--color-secondary);
-            color: var(--color-text);
-        }
-
         .badge-status {
-            background: rgba(var(--color-teal-500-rgb), 0.15);
-            color: var(--color-primary);
+            padding: 6px 12px;
+            background: rgba(var(--teal-500), 0.15);
+            color: rgb(var(--teal-400));
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 500;
         }
 
+        /* MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -486,10 +560,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
+            padding: 16px;
         }
 
         .modal.active {
@@ -497,43 +573,44 @@
         }
 
         .modal-content {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-32);
+            background: rgb(var(--neutral-900));
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 24px;
+            padding: 32px;
             max-width: 500px;
-            width: 90%;
+            width: 100%;
             max-height: 90vh;
             overflow-y: auto;
         }
 
         .modal-header {
-            font-size: var(--font-size-2xl);
-            font-weight: var(--font-weight-bold);
-            margin-bottom: var(--space-24);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
         }
 
         .form-group {
-            margin-bottom: var(--space-20);
+            margin-bottom: 20px;
         }
 
         .form-label {
             display: block;
-            font-weight: var(--font-weight-medium);
-            margin-bottom: var(--space-8);
-            font-size: var(--font-size-base);
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
 
         .form-input,
         .form-textarea,
         .form-select {
             width: 100%;
-            padding: var(--space-12);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            background: var(--color-background);
-            color: var(--color-text);
-            font-size: var(--font-size-base);
-            font-family: var(--font-family-base);
+            padding: 12px;
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            background: rgba(var(--neutral-800), 0.6);
+            color: rgb(var(--white));
+            font-size: 14px;
+            font-family: var(--font-sans);
         }
 
         .form-textarea {
@@ -544,28 +621,28 @@
         .form-input:focus,
         .form-textarea:focus,
         .form-select:focus {
-            outline: 2px solid var(--color-primary);
-            border-color: var(--color-primary);
+            outline: 2px solid rgba(var(--teal-400), 0.5);
+            border-color: rgb(var(--teal-400));
         }
 
         .form-help {
             display: block;
             margin-top: 4px;
-            font-size: var(--font-size-sm);
-            color: var(--color-text-secondary);
+            font-size: 12px;
+            color: rgba(var(--white), 0.5);
         }
 
         .image-upload-section {
             display: flex;
             flex-direction: column;
-            gap: var(--space-12);
+            gap: 12px;
         }
 
         .upload-or {
             text-align: center;
-            color: var(--color-text-secondary);
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
+            color: rgba(var(--white), 0.5);
+            font-size: 12px;
+            font-weight: 500;
         }
 
         .form-input-file {
@@ -574,48 +651,48 @@
 
         .btn-upload {
             display: inline-block;
-            padding: var(--space-12) var(--space-24);
-            background: var(--color-secondary);
-            color: var(--color-text);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-medium);
+            padding: 12px 24px;
+            background: rgba(var(--neutral-800), 0.6);
+            color: rgb(var(--white));
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
             text-align: center;
         }
 
         .btn-upload:hover {
-            background: var(--color-secondary-hover);
+            background: rgba(var(--white), 0.1);
         }
 
         .image-preview {
             position: relative;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
             overflow: hidden;
             max-width: 100%;
         }
 
         .image-preview img {
             width: 100%;
-            height: 240px;
+            height: 200px;
             object-fit: cover;
             display: block;
         }
 
         .btn-remove-image {
             position: absolute;
-            top: var(--space-8);
-            right: var(--space-8);
+            top: 8px;
+            right: 8px;
             background: rgba(0, 0, 0, 0.7);
             color: white;
             border: none;
             border-radius: 50%;
             width: 28px;
             height: 28px;
-            font-size: var(--font-size-base);
+            font-size: 14px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -630,241 +707,195 @@
 
         .modal-actions {
             display: flex;
-            gap: var(--space-12);
-            margin-top: var(--space-24);
-        }
-
-        .btn-secondary {
-            padding: var(--space-12) var(--space-24);
-            background: var(--color-secondary);
-            color: var(--color-text);
-            border: none;
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-medium);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--color-secondary-hover);
+            gap: 12px;
+            margin-top: 24px;
         }
 
         .empty-state {
             text-align: center;
-            padding: var(--space-32);
-            color: var(--color-text-secondary);
+            padding: 48px 32px;
+            color: rgba(var(--white), 0.5);
+            border-radius: 24px;
+            border: 1px solid rgba(var(--white), 0.1);
+            background: rgba(var(--neutral-900), 0.6);
         }
 
         .empty-state-icon {
             font-size: 48px;
-            margin-bottom: var(--space-16);
+            margin-bottom: 16px;
         }
 
-        footer {
-            margin-top: var(--space-32);
-            padding-top: var(--space-32);
-            border-top: 1px solid var(--color-border);
-            text-align: center;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--space-16);
-        }
-
-        .footer-name {
-            font-size: var(--font-size-xl);
-            font-weight: var(--font-weight-semibold);
-            color: var(--color-text);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: var(--space-24);
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-link {
-            display: flex;
-            align-items: center;
-            gap: var(--space-8);
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            font-size: var(--font-size-base);
-            transition: color 0.2s;
-        }
-
-        .footer-link:hover {
-            color: var(--color-primary);
-        }
-
-        .footer-text {
-            font-size: var(--font-size-sm);
-            color: var(--color-text-secondary);
-        }
-
-        @media (max-width: 768px) {
-            .apps-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 1023px) {
+            body {
+                padding: 12px;
             }
 
-            .controls {
-                flex-direction: column;
-                align-items: stretch;
+            .main-container {
+                gap: 12px;
+                min-height: auto;
             }
 
-            .search-box {
-                width: 100%;
+            .hero-sidebar {
+                padding: 24px;
+                position: relative;
+                height: auto;
             }
 
-            header {
-                flex-direction: column;
-                align-items: center;
+            .controls-sticky {
+                position: relative;
+                top: 0;
             }
 
-            .theme-toggle {
-                align-self: flex-end;
+            .app-card {
+                height: auto !important;
+            }
+
+            .app-card-inner {
+                display: block !important;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="header-content">
-                <h1>Tyler's App Portfolio</h1>
-                <p class="subtitle">Showcasing my web applications and projects</p>
-            </div>
-            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-                <span id="themeIcon">🌙</span>
-            </button>
-        </header>
-
-        <div class="controls">
-            <input type="text" class="search-box" id="searchBox" placeholder="Search apps...">
-            <button class="filter-btn active" data-category="all">All</button>
-            <button class="filter-btn" data-category="AI Tools">AI Tools</button>
-            <button class="filter-btn" data-category="E-commerce">E-commerce</button>
-            <button class="filter-btn" data-category="Automation">Automation</button>
-            <div style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
-                <select class="view-select" id="sortSelect">
-                    <option value="default">Sort: Default</option>
-                    <option value="newest">Sort: Newest First</option>
-                    <option value="oldest">Sort: Oldest First</option>
-                    <option value="name">Sort: A-Z</option>
-                    <option value="status">Sort: By Status</option>
-                </select>
-                <button class="btn-icon-only" id="viewToggle" title="Toggle view">
-                    <span id="viewIcon">▦</span>
-                </button>
-                <button class="btn-secondary" id="exportBtn">📥 Export</button>
-                <button class="btn-secondary" id="importBtn">📤 Import</button>
-                <input type="file" id="importFile" accept=".json" style="display: none;">
-                <button class="btn-primary" id="addAppBtn">+ Add App</button>
-            </div>
-        </div>
-
-        <div class="apps-grid" id="appsGrid"></div>
-
-        <footer>
-            <div class="footer-content">
-                <div class="footer-name">Tyler Kuchelmeister</div>
-                <div class="footer-links">
-                    <a href="https://github.com/Tjkuch4060" class="footer-link" target="_blank" rel="noopener noreferrer">
-                        <span>🔗</span>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="mailto:your.email@example.com" class="footer-link">
-                        <span>📧</span>
-                        <span>Contact</span>
-                    </a>
+    <div class="main-container">
+        <!-- HERO SIDEBAR -->
+        <aside class="hero-sidebar">
+            <div class="hero-content">
+                <div class="wordmark">
+                    <div class="wordmark-text">tyler</div>
+                    <div class="wordmark-dot"></div>
                 </div>
-                <p class="footer-text">Full-stack developer specializing in AI automation and web applications</p>
-            </div>
-        </footer>
 
-        <div class="modal" id="addAppModal">
-            <div class="modal-content">
-                <h2 class="modal-header">Add New App</h2>
-                <form id="addAppForm">
-                    <div class="form-group">
-                        <label class="form-label" for="appName">App Name</label>
-                        <input type="text" class="form-input" id="appName" required>
+                <h1 class="hero-heading">I build products that ship</h1>
+
+                <p class="hero-text">
+                    Tyler is a full-stack developer based in the US. I help build beautiful, usable software fast with AI automation and modern web tech.
+                </p>
+
+                <button class="cta-button" id="addAppBtnHero">
+                    + Add Project
+                    <span>→</span>
+                </button>
+
+                <div class="companies-section">
+                    <p class="companies-label">TECH I USE</p>
+                    <div class="companies-grid">
+                        <div>React</div>
+                        <div>Node.js</div>
+                        <div>TypeScript</div>
+                        <div>Python</div>
+                        <div>AI/ML</div>
+                        <div>Vite</div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appUrl">App URL</label>
-                        <input type="url" class="form-input" id="appUrl" placeholder="https://your-app.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appRepoUrl">GitHub Repository URL (optional)</label>
-                        <input type="url" class="form-input" id="appRepoUrl" placeholder="https://github.com/username/repo">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appDescription">Description</label>
-                        <textarea class="form-textarea" id="appDescription" required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appTechStack">Tech Stack (comma separated)</label>
-                        <input type="text" class="form-input" id="appTechStack" placeholder="React, Node.js, PostgreSQL">
-                        <small class="form-help">Enter technologies separated by commas</small>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appBuiltDate">Built Date (optional)</label>
-                        <input type="month" class="form-input" id="appBuiltDate">
-                        <small class="form-help">When was this project originally built?</small>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appLastUpdated">Last Updated (optional)</label>
-                        <input type="month" class="form-input" id="appLastUpdated">
-                        <small class="form-help">When was this project last updated?</small>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appCategory">Category</label>
-                        <select class="form-select" id="appCategory" required>
-                            <option value="AI Tools">AI Tools</option>
-                            <option value="E-commerce">E-commerce</option>
-                            <option value="Automation">Automation</option>
-                            <option value="Portfolio">Portfolio</option>
-                            <option value="Other">Other</option>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PROJECTS SECTION -->
+        <div class="projects-container">
+            <div class="controls-sticky">
+                <div class="controls">
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search projects...">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="AI Tools">AI Tools</button>
+                    <button class="filter-btn" data-category="E-commerce">E-commerce</button>
+                    <button class="filter-btn" data-category="Automation">Automation</button>
+                    <div style="margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <select class="view-select" id="sortSelect">
+                            <option value="default">Default</option>
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="name">A-Z</option>
+                            <option value="status">Status</option>
                         </select>
+                        <button class="btn-secondary" id="exportBtn">📥</button>
+                        <button class="btn-secondary" id="importBtn">📤</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                        <button class="btn-primary" id="addAppBtn">+ Add</button>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appIcon">Icon (emoji)</label>
-                        <input type="text" class="form-input" id="appIcon" placeholder="🚀" maxlength="2">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appCoverImage">Cover Image (optional)</label>
-                        <div class="image-upload-section">
-                            <input type="url" class="form-input" id="appCoverImage" placeholder="Enter image URL or upload below">
-                            <div class="upload-or">OR</div>
-                            <input type="file" class="form-input-file" id="appCoverImageFile" accept="image/*">
-                            <label for="appCoverImageFile" class="btn-upload">
-                                📤 Upload Image
-                            </label>
-                            <div id="imagePreview" class="image-preview" style="display: none;">
-                                <img id="previewImg" src="" alt="Preview">
-                                <button type="button" class="btn-remove-image" id="removeImageBtn">✕</button>
-                            </div>
+                </div>
+            </div>
+
+            <div class="apps-grid" id="appsGrid"></div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="addAppModal">
+        <div class="modal-content">
+            <h2 class="modal-header">Add New Project</h2>
+            <form id="addAppForm">
+                <div class="form-group">
+                    <label class="form-label" for="appName">Project Name</label>
+                    <input type="text" class="form-input" id="appName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appUrl">Project URL</label>
+                    <input type="url" class="form-input" id="appUrl" placeholder="https://your-app.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appRepoUrl">GitHub Repository (optional)</label>
+                    <input type="url" class="form-input" id="appRepoUrl" placeholder="https://github.com/username/repo">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appDescription">Description</label>
+                    <textarea class="form-textarea" id="appDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appTechStack">Tech Stack (comma separated)</label>
+                    <input type="text" class="form-input" id="appTechStack" placeholder="React, Node.js, PostgreSQL">
+                    <small class="form-help">Enter technologies separated by commas</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appBuiltDate">Built Date (optional)</label>
+                    <input type="month" class="form-input" id="appBuiltDate">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appLastUpdated">Last Updated (optional)</label>
+                    <input type="month" class="form-input" id="appLastUpdated">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appCategory">Category</label>
+                    <select class="form-select" id="appCategory" required>
+                        <option value="AI Tools">AI Tools</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Automation">Automation</option>
+                        <option value="Portfolio">Portfolio</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appIcon">Icon (emoji)</label>
+                    <input type="text" class="form-input" id="appIcon" placeholder="🚀" maxlength="2">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appCoverImage">Cover Image (optional)</label>
+                    <div class="image-upload-section">
+                        <input type="url" class="form-input" id="appCoverImage" placeholder="Enter image URL or upload below">
+                        <div class="upload-or">OR</div>
+                        <input type="file" class="form-input-file" id="appCoverImageFile" accept="image/*">
+                        <label for="appCoverImageFile" class="btn-upload">
+                            📤 Upload Image
+                        </label>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button type="button" class="btn-remove-image" id="removeImageBtn">✕</button>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="appStatus">Status</label>
-                        <select class="form-select" id="appStatus">
-                            <option value="Live">Live</option>
-                            <option value="Beta">Beta</option>
-                            <option value="Development">Development</option>
-                        </select>
-                    </div>
-                    <div class="modal-actions">
-                        <button type="submit" class="btn-primary">Add App</button>
-                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="appStatus">Status</label>
+                    <select class="form-select" id="appStatus">
+                        <option value="Live">Live</option>
+                        <option value="Beta">Beta</option>
+                        <option value="Development">Development</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Add Project</button>
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
         </div>
     </div>
 
