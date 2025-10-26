@@ -11,6 +11,8 @@ type App = {
   coverImage?: string
   techStack?: string[]
   repoUrl?: string
+  builtDate?: string
+  lastUpdated?: string
 }
 
 const defaultApps: App[] = [
@@ -25,6 +27,8 @@ const defaultApps: App[] = [
     coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     repoUrl: 'https://github.com/Tjkuch4060/luminagency',
+    builtDate: '2024-09',
+    lastUpdated: '2024-10',
   },
   {
     id: '2',
@@ -37,6 +41,8 @@ const defaultApps: App[] = [
     coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
     techStack: ['Python', 'Selenium', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/Tjkuch4060/lead-scraper',
+    builtDate: '2024-08',
+    lastUpdated: '2024-10',
   },
   {
     id: '3',
@@ -49,6 +55,8 @@ const defaultApps: App[] = [
     coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=400&fit=crop',
     techStack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
     repoUrl: 'https://github.com/Tjkuch4060/ceres-medical',
+    builtDate: '2024-07',
+    lastUpdated: '2024-09',
   },
   {
     id: '4',
@@ -61,6 +69,8 @@ const defaultApps: App[] = [
     coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
     techStack: ['Node.js', 'Express', 'React', 'MongoDB', 'OpenAI API'],
     repoUrl: 'https://github.com/Tjkuch4060/ai-agent-dashboard',
+    builtDate: '2024-10',
+    lastUpdated: '2024-10',
   },
 ]
 
@@ -148,6 +158,26 @@ loadTheme()
 // Theme toggle button
 themeToggle?.addEventListener('click', toggleTheme)
 
+// Helper function to format dates
+function formatDate(dateString: string): string {
+  if (!dateString) return ''
+
+  // Handle YYYY-MM format
+  if (dateString.match(/^\d{4}-\d{2}$/)) {
+    const [year, month] = dateString.split('-')
+    const date = new Date(parseInt(year), parseInt(month) - 1)
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+  }
+
+  // Handle full date format
+  const date = new Date(dateString)
+  if (!isNaN(date.getTime())) {
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+  }
+
+  return dateString
+}
+
 function renderApps() {
   if (!appsGrid) return
   appsGrid.innerHTML = ''
@@ -192,6 +222,13 @@ function renderApps() {
          </a>`
       : ''
 
+    const datesHtml = (app.builtDate || app.lastUpdated)
+      ? `<div class="app-dates">
+          ${app.builtDate ? `<span class="date-item">📅 Built ${formatDate(app.builtDate)}</span>` : ''}
+          ${app.lastUpdated ? `<span class="date-item">🔄 Updated ${formatDate(app.lastUpdated)}</span>` : ''}
+         </div>`
+      : ''
+
     card.innerHTML = `
       ${coverImageHtml}
       <div class="app-card-content">
@@ -204,6 +241,7 @@ function renderApps() {
         </div>
         <div class="app-title">${app.name}</div>
         <div class="app-description">${app.description}</div>
+        ${datesHtml}
         ${techStackHtml}
         <div class="app-footer">
           <div class="app-meta">
@@ -370,6 +408,8 @@ addAppForm?.addEventListener('submit', (e) => {
     : undefined
 
   const repoUrlValue = (document.getElementById('appRepoUrl') as HTMLInputElement)?.value.trim()
+  const builtDateValue = (document.getElementById('appBuiltDate') as HTMLInputElement)?.value.trim()
+  const lastUpdatedValue = (document.getElementById('appLastUpdated') as HTMLInputElement)?.value.trim()
 
   const appData = {
     name: (document.getElementById('appName') as HTMLInputElement).value,
@@ -381,6 +421,8 @@ addAppForm?.addEventListener('submit', (e) => {
     coverImage: finalCoverImage,
     techStack: techStackArray,
     repoUrl: repoUrlValue || undefined,
+    builtDate: builtDateValue || undefined,
+    lastUpdated: lastUpdatedValue || undefined,
   }
 
   if (editingAppId) {
@@ -439,6 +481,17 @@ function editApp(id: string): void {
   const repoUrlInput = document.getElementById('appRepoUrl') as HTMLInputElement
   if (repoUrlInput) {
     repoUrlInput.value = app.repoUrl || ''
+  }
+
+  // Populate dates
+  const builtDateInput = document.getElementById('appBuiltDate') as HTMLInputElement
+  if (builtDateInput) {
+    builtDateInput.value = app.builtDate || ''
+  }
+
+  const lastUpdatedInput = document.getElementById('appLastUpdated') as HTMLInputElement
+  if (lastUpdatedInput) {
+    lastUpdatedInput.value = app.lastUpdated || ''
   }
 
   // Handle cover image

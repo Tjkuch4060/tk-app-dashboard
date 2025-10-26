@@ -320,6 +320,21 @@
             line-height: 1.5;
         }
 
+        .app-dates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-12);
+            margin-bottom: var(--space-12);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .date-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
         .tech-stack {
             display: flex;
             flex-wrap: wrap;
@@ -707,6 +722,16 @@
                         <label class="form-label" for="appTechStack">Tech Stack (comma separated)</label>
                         <input type="text" class="form-input" id="appTechStack" placeholder="React, Node.js, PostgreSQL">
                         <small class="form-help">Enter technologies separated by commas</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appBuiltDate">Built Date (optional)</label>
+                        <input type="month" class="form-input" id="appBuiltDate">
+                        <small class="form-help">When was this project originally built?</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appLastUpdated">Last Updated (optional)</label>
+                        <input type="month" class="form-input" id="appLastUpdated">
+                        <small class="form-help">When was this project last updated?</small>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="appCategory">Category</label>
