@@ -134,6 +134,54 @@ let editingAppId: string | null = null
 let uploadedImageData: string | null = null
 let currentSort: string = 'default'
 
+// Toast notification system
+function showToast(message: string, type: 'success' | 'error' | 'info' = 'info'): void {
+  const container = document.getElementById('toastContainer')
+  if (!container) return
+
+  const toast = document.createElement('div')
+  toast.className = `toast toast-${type}`
+
+  const icons = {
+    success: '✓',
+    error: '✕',
+    info: 'ℹ️'
+  }
+
+  toast.innerHTML = `
+    <span class="toast-icon">${icons[type]}</span>
+    <span class="toast-message">${message}</span>
+  `
+
+  container.appendChild(toast)
+
+  // Auto-remove after 3 seconds
+  setTimeout(() => {
+    toast.classList.add('toast-exit')
+    setTimeout(() => {
+      container.removeChild(toast)
+    }, 300)
+  }, 3000)
+}
+
+// Intersection Observer for scroll-based reveals
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+}
+
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Card is in view, trigger animation
+      const card = entry.target as HTMLElement
+      card.style.opacity = '1'
+      card.style.animation = `fadeInUp 0.6s ease-out forwards`
+      cardObserver.unobserve(card)
+    }
+  })
+}, observerOptions)
+
 // Helper function to format dates
 function formatDate(dateString: string): string {
   if (!dateString) return ''
@@ -206,7 +254,9 @@ function renderApps() {
     card.className = 'app-card'
     // Add category as data attribute for gradient styling
     card.setAttribute('data-category', app.category)
-    // Staggered animation delay
+    // Start with opacity 0 for scroll reveal
+    card.style.opacity = '0'
+    // Staggered animation delay for scroll reveal
     card.style.animationDelay = `${index * 0.06}s`
 
     const techStackHtml = app.techStack && app.techStack.length > 0
@@ -274,6 +324,9 @@ function renderApps() {
     })
 
     appsGrid.appendChild(card)
+
+    // Observe card for scroll reveal
+    cardObserver.observe(card)
   })
 }
 
@@ -432,6 +485,7 @@ addAppForm?.addEventListener('submit', (e) => {
     const index = apps.findIndex(app => app.id === editingAppId)
     if (index !== -1) {
       apps[index] = { ...apps[index], ...appData }
+      showToast('Project updated successfully!', 'success')
     }
     editingAppId = null
   } else {
@@ -441,6 +495,7 @@ addAppForm?.addEventListener('submit', (e) => {
       ...appData,
     }
     apps.push(newApp)
+    showToast('Project added successfully!', 'success')
   }
 
   saveApps()
@@ -541,9 +596,11 @@ function deleteApp(id: string): void {
 
   const index = apps.findIndex(a => a.id === id)
   if (index !== -1) {
+    const appName = apps[index].name
     apps.splice(index, 1)
     saveApps()
     renderApps()
+    showToast(`"${appName}" deleted successfully`, 'success')
   }
 }
 
@@ -565,6 +622,7 @@ exportBtn?.addEventListener('click', () => {
   link.click()
   document.body.removeChild(link)
   URL.revokeObjectURL(url)
+  showToast('Projects exported successfully!', 'success')
 })
 
 importBtn?.addEventListener('click', () => {
@@ -581,7 +639,7 @@ importFile?.addEventListener('change', (e) => {
       const importedApps = JSON.parse(event.target?.result as string)
 
       if (!Array.isArray(importedApps)) {
-        alert('Invalid file format. Please select a valid JSON export file.')
+        showToast('Invalid file format. Please select a valid JSON export file.', 'error')
         return
       }
 
@@ -591,7 +649,7 @@ importFile?.addEventListener('change', (e) => {
       )
 
       if (!isValid) {
-        alert('Invalid app data format in file.')
+        showToast('Invalid app data format in file.', 'error')
         return
       }
 
@@ -601,10 +659,10 @@ importFile?.addEventListener('change', (e) => {
         apps.push(...importedApps)
         saveApps()
         renderApps()
-        alert('Apps imported successfully!')
+        showToast(`${importedApps.length} projects imported successfully!`, 'success')
       }
     } catch (error) {
-      alert('Error reading file. Please select a valid JSON file.')
+      showToast('Error reading file. Please select a valid JSON file.', 'error')
       console.error('Import error:', error)
     }
   }
