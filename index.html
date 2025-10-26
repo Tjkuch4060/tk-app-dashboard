@@ -676,7 +676,12 @@
             <button class="filter-btn" data-category="AI Tools">AI Tools</button>
             <button class="filter-btn" data-category="E-commerce">E-commerce</button>
             <button class="filter-btn" data-category="Automation">Automation</button>
-            <button class="btn-primary" id="addAppBtn">+ Add App</button>
+            <div style="margin-left: auto; display: flex; gap: 12px;">
+                <button class="btn-secondary" id="exportBtn">📥 Export</button>
+                <button class="btn-secondary" id="importBtn">📤 Import</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button class="btn-primary" id="addAppBtn">+ Add App</button>
+            </div>
         </div>
 
         <div class="apps-grid" id="appsGrid"></div>

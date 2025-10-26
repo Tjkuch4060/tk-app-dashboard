@@ -125,6 +125,9 @@ const previewImg = document.getElementById('previewImg') as HTMLImageElement
 const removeImageBtn = document.getElementById('removeImageBtn') as HTMLButtonElement
 const themeToggle = document.getElementById('themeToggle') as HTMLButtonElement
 const themeIcon = document.getElementById('themeIcon') as HTMLSpanElement
+const exportBtn = document.getElementById('exportBtn') as HTMLButtonElement
+const importBtn = document.getElementById('importBtn') as HTMLButtonElement
+const importFile = document.getElementById('importFile') as HTMLInputElement
 
 let currentFilter: string = 'all'
 let editingAppId: string | null = null
@@ -556,6 +559,67 @@ function deleteApp(id: string): void {
     renderApps()
   }
 }
+
+// Export/Import functionality
+exportBtn?.addEventListener('click', () => {
+  const dataStr = JSON.stringify(apps, null, 2)
+  const dataBlob = new Blob([dataStr], { type: 'application/json' })
+  const url = URL.createObjectURL(dataBlob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `tk-apps-backup-${new Date().toISOString().split('T')[0]}.json`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+})
+
+importBtn?.addEventListener('click', () => {
+  importFile?.click()
+})
+
+importFile?.addEventListener('change', (e) => {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+
+  const reader = new FileReader()
+  reader.onload = (event) => {
+    try {
+      const importedApps = JSON.parse(event.target?.result as string)
+
+      if (!Array.isArray(importedApps)) {
+        alert('Invalid file format. Please select a valid JSON export file.')
+        return
+      }
+
+      // Validate that imported data has required fields
+      const isValid = importedApps.every(app =>
+        app.id && app.name && app.url && app.description && app.category
+      )
+
+      if (!isValid) {
+        alert('Invalid app data format in file.')
+        return
+      }
+
+      // Confirm before overwriting
+      if (confirm(`Import ${importedApps.length} apps? This will replace your current apps.`)) {
+        apps.length = 0
+        apps.push(...importedApps)
+        saveApps()
+        renderApps()
+        alert('Apps imported successfully!')
+      }
+    } catch (error) {
+      alert('Error reading file. Please select a valid JSON file.')
+      console.error('Import error:', error)
+    }
+  }
+  reader.readAsText(file)
+
+  // Reset input so same file can be imported again
+  importFile.value = ''
+})
 
 // Initial render
 renderApps()
