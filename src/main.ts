@@ -76,10 +76,21 @@ const defaultApps: App[] = [
 
 // Storage management
 const STORAGE_KEY = 'tk-dashboard-apps'
+const VERSION_KEY = 'tk-dashboard-version'
+const CURRENT_VERSION = '2' // Increment when schema changes
 
 function loadApps(): App[] {
   try {
+    const storedVersion = localStorage.getItem(VERSION_KEY)
     const stored = localStorage.getItem(STORAGE_KEY)
+
+    // If version mismatch or no version, reset to defaults
+    if (storedVersion !== CURRENT_VERSION) {
+      console.log('Schema version mismatch, loading default apps')
+      localStorage.setItem(VERSION_KEY, CURRENT_VERSION)
+      return [...defaultApps]
+    }
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -92,6 +103,7 @@ function loadApps(): App[] {
 function saveApps(): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(apps))
+    localStorage.setItem(VERSION_KEY, CURRENT_VERSION)
   } catch (e) {
     console.error('Failed to save apps to storage:', e)
   }
