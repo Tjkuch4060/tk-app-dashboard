@@ -24,7 +24,7 @@ const defaultApps: App[] = [
     category: 'Portfolio',
     icon: '💡',
     status: 'Live',
-    coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=1200&fit=crop&q=80',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     repoUrl: 'https://github.com/Tjkuch4060/luminagency',
     builtDate: '2024-09',
@@ -38,7 +38,7 @@ const defaultApps: App[] = [
     category: 'Automation',
     icon: '🎯',
     status: 'Beta',
-    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&h=1200&fit=crop&q=80',
     techStack: ['Python', 'Selenium', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/Tjkuch4060/lead-scraper',
     builtDate: '2024-08',
@@ -52,7 +52,7 @@ const defaultApps: App[] = [
     category: 'E-commerce',
     icon: '🏥',
     status: 'Live',
-    coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=400&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&h=1200&fit=crop&q=80',
     techStack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
     repoUrl: 'https://github.com/Tjkuch4060/ceres-medical',
     builtDate: '2024-07',
@@ -66,7 +66,7 @@ const defaultApps: App[] = [
     category: 'AI Tools',
     icon: '🤖',
     status: 'Development',
-    coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1600&h=1200&fit=crop&q=80',
     techStack: ['Node.js', 'Express', 'React', 'MongoDB', 'OpenAI API'],
     repoUrl: 'https://github.com/Tjkuch4060/ai-agent-dashboard',
     builtDate: '2024-10',
@@ -227,7 +227,7 @@ function renderApps() {
 
     card.innerHTML = `
       <div class="app-card-inner">
-        <div class="app-cover" style="background-image: url('${app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop'}')">
+        <div class="app-cover" style="background-image: url('${app.coverImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&h=1200&fit=crop&q=80'}')">
           <div class="app-tags">
             ${techStackHtml}
           </div>
