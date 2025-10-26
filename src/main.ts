@@ -9,6 +9,7 @@ type App = {
   icon: string
   status: string
   coverImage?: string
+  techStack?: string[]
 }
 
 const defaultApps: App[] = [
@@ -21,6 +22,7 @@ const defaultApps: App[] = [
     icon: '💡',
     status: 'Live',
     coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
   },
   {
     id: '2',
@@ -31,6 +33,7 @@ const defaultApps: App[] = [
     icon: '🎯',
     status: 'Beta',
     coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
+    techStack: ['Python', 'Selenium', 'PostgreSQL', 'Docker'],
   },
   {
     id: '3',
@@ -41,6 +44,7 @@ const defaultApps: App[] = [
     icon: '🏥',
     status: 'Live',
     coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=400&fit=crop',
+    techStack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
   },
   {
     id: '4',
@@ -51,6 +55,7 @@ const defaultApps: App[] = [
     icon: '🤖',
     status: 'Development',
     coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+    techStack: ['Node.js', 'Express', 'React', 'MongoDB', 'OpenAI API'],
   },
 ]
 
@@ -169,6 +174,12 @@ function renderApps() {
       ? `<div class="app-cover" style="background-image: url('${app.coverImage}')"></div>`
       : ''
 
+    const techStackHtml = app.techStack && app.techStack.length > 0
+      ? `<div class="tech-stack">
+          ${app.techStack.map(tech => `<span class="tech-badge">${tech}</span>`).join('')}
+         </div>`
+      : ''
+
     card.innerHTML = `
       ${coverImageHtml}
       <div class="app-card-content">
@@ -181,6 +192,7 @@ function renderApps() {
         </div>
         <div class="app-title">${app.name}</div>
         <div class="app-description">${app.description}</div>
+        ${techStackHtml}
         <div class="app-meta">
           <span class="badge badge-category">${app.category}</span>
           <span class="badge badge-status">${app.status}</span>
@@ -337,6 +349,11 @@ addAppForm?.addEventListener('submit', (e) => {
   // Use uploaded image data if available, otherwise use URL
   const finalCoverImage = uploadedImageData || coverImageValue || undefined
 
+  const techStackValue = (document.getElementById('appTechStack') as HTMLInputElement)?.value
+  const techStackArray = techStackValue
+    ? techStackValue.split(',').map(tech => tech.trim()).filter(tech => tech.length > 0)
+    : undefined
+
   const appData = {
     name: (document.getElementById('appName') as HTMLInputElement).value,
     url: (document.getElementById('appUrl') as HTMLInputElement).value,
@@ -345,6 +362,7 @@ addAppForm?.addEventListener('submit', (e) => {
     icon: (document.getElementById('appIcon') as HTMLInputElement).value || '📱',
     status: (document.getElementById('appStatus') as HTMLSelectElement).value,
     coverImage: finalCoverImage,
+    techStack: techStackArray,
   }
 
   if (editingAppId) {
@@ -392,6 +410,12 @@ function editApp(id: string): void {
   ;(document.getElementById('appCategory') as HTMLSelectElement).value = app.category
   ;(document.getElementById('appIcon') as HTMLInputElement).value = app.icon
   ;(document.getElementById('appStatus') as HTMLSelectElement).value = app.status
+
+  // Populate tech stack
+  const techStackInput = document.getElementById('appTechStack') as HTMLInputElement
+  if (techStackInput) {
+    techStackInput.value = app.techStack ? app.techStack.join(', ') : ''
+  }
 
   // Handle cover image
   if (app.coverImage) {
