@@ -10,6 +10,7 @@ type App = {
   status: string
   coverImage?: string
   techStack?: string[]
+  repoUrl?: string
 }
 
 const defaultApps: App[] = [
@@ -23,6 +24,7 @@ const defaultApps: App[] = [
     status: 'Live',
     coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    repoUrl: 'https://github.com/Tjkuch4060/luminagency',
   },
   {
     id: '2',
@@ -34,6 +36,7 @@ const defaultApps: App[] = [
     status: 'Beta',
     coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
     techStack: ['Python', 'Selenium', 'PostgreSQL', 'Docker'],
+    repoUrl: 'https://github.com/Tjkuch4060/lead-scraper',
   },
   {
     id: '3',
@@ -45,6 +48,7 @@ const defaultApps: App[] = [
     status: 'Live',
     coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=400&fit=crop',
     techStack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
+    repoUrl: 'https://github.com/Tjkuch4060/ceres-medical',
   },
   {
     id: '4',
@@ -56,6 +60,7 @@ const defaultApps: App[] = [
     status: 'Development',
     coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
     techStack: ['Node.js', 'Express', 'React', 'MongoDB', 'OpenAI API'],
+    repoUrl: 'https://github.com/Tjkuch4060/ai-agent-dashboard',
   },
 ]
 
@@ -180,6 +185,13 @@ function renderApps() {
          </div>`
       : ''
 
+    const repoLinkHtml = app.repoUrl
+      ? `<a href="${app.repoUrl}" class="repo-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+           <span>⭐</span>
+           <span>View Source</span>
+         </a>`
+      : ''
+
     card.innerHTML = `
       ${coverImageHtml}
       <div class="app-card-content">
@@ -193,9 +205,12 @@ function renderApps() {
         <div class="app-title">${app.name}</div>
         <div class="app-description">${app.description}</div>
         ${techStackHtml}
-        <div class="app-meta">
-          <span class="badge badge-category">${app.category}</span>
-          <span class="badge badge-status">${app.status}</span>
+        <div class="app-footer">
+          <div class="app-meta">
+            <span class="badge badge-category">${app.category}</span>
+            <span class="badge badge-status">${app.status}</span>
+          </div>
+          ${repoLinkHtml}
         </div>
       </div>
     `
@@ -354,6 +369,8 @@ addAppForm?.addEventListener('submit', (e) => {
     ? techStackValue.split(',').map(tech => tech.trim()).filter(tech => tech.length > 0)
     : undefined
 
+  const repoUrlValue = (document.getElementById('appRepoUrl') as HTMLInputElement)?.value.trim()
+
   const appData = {
     name: (document.getElementById('appName') as HTMLInputElement).value,
     url: (document.getElementById('appUrl') as HTMLInputElement).value,
@@ -363,6 +380,7 @@ addAppForm?.addEventListener('submit', (e) => {
     status: (document.getElementById('appStatus') as HTMLSelectElement).value,
     coverImage: finalCoverImage,
     techStack: techStackArray,
+    repoUrl: repoUrlValue || undefined,
   }
 
   if (editingAppId) {
@@ -415,6 +433,12 @@ function editApp(id: string): void {
   const techStackInput = document.getElementById('appTechStack') as HTMLInputElement
   if (techStackInput) {
     techStackInput.value = app.techStack ? app.techStack.join(', ') : ''
+  }
+
+  // Populate repo URL
+  const repoUrlInput = document.getElementById('appRepoUrl') as HTMLInputElement
+  if (repoUrlInput) {
+    repoUrlInput.value = app.repoUrl || ''
   }
 
   // Handle cover image
