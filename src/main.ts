@@ -134,6 +134,20 @@ let editingAppId: string | null = null
 let uploadedImageData: string | null = null
 let currentSort: string = 'default'
 
+// Utility: debounce to limit frequent calls (e.g., search input)
+function debounce<T extends (...args: any[]) => void>(fn: T, delayMs: number): T {
+  let timerId: number | undefined
+  return function (this: unknown, ...args: unknown[]) {
+    if (timerId !== undefined) {
+      window.clearTimeout(timerId)
+    }
+    timerId = window.setTimeout(() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      fn.apply(this as any, args as any)
+    }, delayMs)
+  } as unknown as T
+}
+
 // Toast notification system
 function showToast(message: string, type: 'success' | 'error' | 'info' = 'info'): void {
   const container = document.getElementById('toastContainer')
@@ -205,6 +219,7 @@ function formatDate(dateString: string): string {
 function renderApps() {
   if (!appsGrid) return
   appsGrid.innerHTML = ''
+  const fragment = document.createDocumentFragment()
 
   const query = (searchBox?.value || '').toLowerCase()
 
@@ -311,21 +326,7 @@ function renderApps() {
       </div>
     `
 
-    // Edit button
-    const editBtn = card.querySelector('.btn-edit')
-    editBtn?.addEventListener('click', (e) => {
-      e.stopPropagation()
-      editApp(app.id)
-    })
-
-    // Delete button
-    const deleteBtn = card.querySelector('.btn-delete')
-    deleteBtn?.addEventListener('click', (e) => {
-      e.stopPropagation()
-      deleteApp(app.id)
-    })
-
-    appsGrid.appendChild(card)
+    fragment.appendChild(card)
 
     // Preload image and apply when loaded
     const coverEl = card.querySelector('.app-cover') as HTMLElement
@@ -346,6 +347,8 @@ function renderApps() {
     // Observe card for scroll reveal
     cardObserver.observe(card)
   })
+  // Append all cards in a single operation for better performance
+  appsGrid.appendChild(fragment)
 }
 
 filterBtns.forEach((btn) => {
@@ -357,7 +360,28 @@ filterBtns.forEach((btn) => {
   })
 })
 
-searchBox?.addEventListener('input', renderApps)
+const debouncedRenderApps = debounce(() => renderApps(), 200)
+searchBox?.addEventListener('input', debouncedRenderApps)
+
+// Delegate card action buttons to a single listener
+appsGrid?.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement
+
+  const editEl = target.closest('.btn-edit') as HTMLElement | null
+  if (editEl && editEl.dataset.id) {
+    e.preventDefault()
+    e.stopPropagation()
+    editApp(editEl.dataset.id)
+    return
+  }
+
+  const deleteEl = target.closest('.btn-delete') as HTMLElement | null
+  if (deleteEl && deleteEl.dataset.id) {
+    e.preventDefault()
+    e.stopPropagation()
+    deleteApp(deleteEl.dataset.id)
+  }
+})
 
 addAppBtn?.addEventListener('click', () => {
   addAppModal?.classList.add('active')
