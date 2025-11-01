@@ -4,12 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <title>Tyler Kuchelmeister - App Portfolio</title>
+
+    <!-- SEO Meta Tags -->
+    <title>Tyler Kuchelmeister - Full-Stack Developer | React, TypeScript, Python, AI</title>
+    <meta name="description" content="Full-stack developer creating high-performance web applications with React, TypeScript, Python, and AI automation. View my portfolio of shipping products including AI tools, e-commerce platforms, and automation solutions.">
+    <meta name="keywords" content="full-stack developer, React developer, TypeScript, Python, AI automation, web development, software engineer, Next.js, Vite, Node.js">
+    <meta name="author" content="Tyler Kuchelmeister">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tylerkuchelmeister.com">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tylerkuchelmeister.com">
+    <meta property="og:title" content="Tyler Kuchelmeister - Full-Stack Developer | React, TypeScript, Python, AI">
+    <meta property="og:description" content="Full-stack developer creating high-performance web applications with React, TypeScript, Python, and AI automation. View my portfolio of shipping products.">
+    <meta property="og:image" content="https://tylerkuchelmeister.com/og-image.jpg">
+    <meta property="og:site_name" content="Tyler Kuchelmeister Portfolio">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tylerkuchelmeister.com">
+    <meta name="twitter:title" content="Tyler Kuchelmeister - Full-Stack Developer | React, TypeScript, Python, AI">
+    <meta name="twitter:description" content="Full-stack developer creating high-performance web applications with React, TypeScript, Python, and AI automation. View my portfolio of shipping products.">
+    <meta name="twitter:image" content="https://tylerkuchelmeister.com/og-image.jpg">
+    <meta name="twitter:creator" content="@your_handle">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tyler Kuchelmeister",
+      "url": "https://tylerkuchelmeister.com",
+      "image": "https://tylerkuchelmeister.com/profile.jpg",
+      "jobTitle": "Full-Stack Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Independent"
+      },
+      "description": "Full-stack developer creating high-performance web applications with React, TypeScript, Python, and AI automation",
+      "knowsAbout": ["React", "TypeScript", "Python", "Node.js", "AI/ML", "Web Development", "Next.js", "Vite"],
+      "sameAs": [
+        "https://github.com/Tjkuch4060",
+        "https://linkedin.com/in/tyler-kuchelmeister",
+        "https://twitter.com/your_handle"
+      ]
+    }
+    </script>
+
+    <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://i.imgur.com">
+    <link rel="preconnect" href="https://cal.com">
+    <link rel="dns-prefetch" href="https://cal.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <style>
         :root {
             --neutral-50: 250 250 250;
@@ -1108,6 +1160,113 @@
             }
         }
 
+        /* FLOATING CAL.COM BUTTON */
+        .cal-floating-button {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            background: rgb(var(--teal-500));
+            color: rgb(var(--neutral-950));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.4);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            border: none;
+            cursor: pointer;
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes floatPulse {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 10px 40px rgba(20, 184, 166, 0.4);
+            }
+            50% {
+                transform: translateY(-5px) scale(1.02);
+                box-shadow: 0 15px 50px rgba(20, 184, 166, 0.5);
+            }
+        }
+
+        .cal-floating-button:hover {
+            background: rgb(var(--teal-400));
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(20, 184, 166, 0.6);
+            animation: none;
+        }
+
+        .cal-floating-button-emoji {
+            font-size: 20px;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        /* ADMIN AUTHENTICATION */
+        .btn-auth {
+            padding: 10px 16px;
+            background: rgba(var(--neutral-900), 0.6);
+            color: rgb(var(--white));
+            border: 1px solid rgba(var(--white), 0.1);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-auth:hover {
+            background: rgba(var(--white), 0.1);
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: rgb(239, 68, 68);
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .admin-hidden {
+            display: none !important;
+        }
+
+        /* Cal.com interest button on cards */
+        .btn-cal-interest {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(20, 184, 166, 0.15);
+            color: rgb(var(--teal-400));
+            text-decoration: none;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            cursor: pointer;
+        }
+
+        .btn-cal-interest:hover {
+            background: rgba(20, 184, 166, 0.25);
+            border-color: rgba(20, 184, 166, 0.5);
+        }
+
         @media (max-width: 1023px) {
             body {
                 padding: 12px;
@@ -1146,6 +1305,13 @@
             .toast {
                 min-width: auto;
             }
+
+            .cal-floating-button {
+                bottom: 16px;
+                left: 16px;
+                padding: 12px 18px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -1181,11 +1347,11 @@
                 </p>
 
                 <div class="cta-buttons">
-                    <a href="https://cal.com/tyler-kuchelmeister-e0drr4" class="cta-button" target="_blank" rel="noopener noreferrer">
+                    <button class="cta-button" data-cal-link="tyler-kuchelmeister-e0drr4" data-cal-config='{"layout":"month_view"}'>
                         📅 Book a Meeting
                         <span>→</span>
-                    </a>
-                    <button class="cta-secondary" id="addAppBtnHero">
+                    </button>
+                    <button class="cta-secondary admin-action" id="addAppBtnHero">
                         + Add Project
                     </button>
                 </div>
@@ -1236,10 +1402,12 @@
                             <option value="name">A-Z</option>
                             <option value="status">Status</option>
                         </select>
-                        <button class="btn-secondary" id="exportBtn">📥</button>
-                        <button class="btn-secondary" id="importBtn">📤</button>
+                        <button class="btn-secondary admin-action" id="exportBtn">📥</button>
+                        <button class="btn-secondary admin-action" id="importBtn">📤</button>
                         <input type="file" id="importFile" accept=".json" style="display: none;">
-                        <button class="btn-primary" id="addAppBtn">+ Add</button>
+                        <button class="btn-auth" id="loginBtn">🔐 Login</button>
+                        <button class="btn-auth btn-logout admin-hidden" id="logoutBtn">🚪 Logout</button>
+                        <button class="btn-primary admin-action" id="addAppBtn">+ Add</button>
                     </div>
                 </div>
             </div>
@@ -1327,8 +1495,40 @@
         </div>
     </div>
 
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <h2 class="modal-header">🔐 Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label" for="adminPassword">Password</label>
+                    <input type="password" class="form-input" id="adminPassword" required autocomplete="current-password">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Login</button>
+                    <button type="button" class="btn-secondary" id="cancelLoginBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FLOATING CAL.COM BUTTON -->
+    <button class="cal-floating-button" data-cal-link="tyler-kuchelmeister-e0drr4" data-cal-config='{"layout":"month_view"}'>
+        <span class="cal-floating-button-emoji">💬</span>
+        <span>Let's Talk</span>
+    </button>
+
     <!-- TOAST CONTAINER -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Cal.com Embed Script -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.q) { cal.q = []; } p(cal, ar); }; let s = d.createElement("script"); s.src = A; s.async = 1; s.onload = function () { if (C.Cal.q) { const q = C.Cal.q; for (let i = 0; i < q.length; i++) { p(C.Cal, q[i]); } } }; let t = d.head || d.body; t.appendChild(s); })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", {origin:"https://cal.com"});
+
+      // Auto-initialize all cal links
+      Cal("ui", {"styles":{"branding":{"brandColor":"#14b8a6"}},"hideEventTypeDetails":false,"layout":"month_view"});
+    </script>
 
     <script type="module" src="/src/main.ts"></script>
 </body>

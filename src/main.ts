@@ -1,5 +1,12 @@
 // App Dashboard logic migrated from original inline script
 
+// Cal.com TypeScript types
+declare global {
+  interface Window {
+    Cal: (action: string, options?: unknown) => void
+  }
+}
+
 type App = {
   id: string
   name: string
@@ -13,6 +20,81 @@ type App = {
   repoUrl?: string
   builtDate?: string
   lastUpdated?: string
+}
+
+// Admin authentication
+const ADMIN_PASSWORD_HASH = 'e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a' // SHA-256 hash of "password"
+const ADMIN_AUTH_KEY = 'tk-dashboard-admin-auth'
+
+async function hashPassword(password: string): Promise<string> {
+  const encoder = new TextEncoder()
+  const data = encoder.encode(password)
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+  const hashArray = Array.from(new Uint8Array(hashBuffer))
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+function isAdminAuthenticated(): boolean {
+  try {
+    const storedAuth = localStorage.getItem(ADMIN_AUTH_KEY)
+    if (!storedAuth) return false
+
+    const authData = JSON.parse(storedAuth)
+    // Check if auth is still valid (24 hours)
+    const authTime = new Date(authData.timestamp).getTime()
+    const now = new Date().getTime()
+    const hoursPassed = (now - authTime) / (1000 * 60 * 60)
+
+    return authData.authenticated === true && hoursPassed < 24
+  } catch {
+    return false
+  }
+}
+
+function setAdminAuthentication(authenticated: boolean): void {
+  if (authenticated) {
+    localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({
+      authenticated: true,
+      timestamp: new Date().toISOString()
+    }))
+  } else {
+    localStorage.removeItem(ADMIN_AUTH_KEY)
+  }
+  updateAdminUI()
+}
+
+function updateAdminUI(): void {
+  const isAuth = isAdminAuthenticated()
+  const adminActions = document.querySelectorAll('.admin-action')
+  const loginBtn = document.getElementById('loginBtn')
+  const logoutBtn = document.getElementById('logoutBtn')
+
+  adminActions.forEach(el => {
+    if (isAuth) {
+      el.classList.remove('admin-hidden')
+    } else {
+      el.classList.add('admin-hidden')
+    }
+  })
+
+  if (loginBtn) {
+    if (isAuth) {
+      loginBtn.classList.add('admin-hidden')
+    } else {
+      loginBtn.classList.remove('admin-hidden')
+    }
+  }
+
+  if (logoutBtn) {
+    if (isAuth) {
+      logoutBtn.classList.remove('admin-hidden')
+    } else {
+      logoutBtn.classList.add('admin-hidden')
+    }
+  }
+
+  // Re-render to show/hide edit/delete buttons
+  renderApps()
 }
 
 const defaultApps: App[] = [
@@ -109,7 +191,7 @@ function saveApps(): void {
   }
 }
 
-let apps: App[] = loadApps()
+const apps: App[] = loadApps()
 
 const appsGrid = document.getElementById('appsGrid') as HTMLDivElement
 const searchBox = document.getElementById('searchBox') as HTMLInputElement
@@ -128,6 +210,11 @@ const exportBtn = document.getElementById('exportBtn') as HTMLButtonElement
 const importBtn = document.getElementById('importBtn') as HTMLButtonElement
 const importFile = document.getElementById('importFile') as HTMLInputElement
 const sortSelect = document.getElementById('sortSelect') as HTMLSelectElement
+const loginBtn = document.getElementById('loginBtn') as HTMLButtonElement
+const logoutBtn = document.getElementById('logoutBtn') as HTMLButtonElement
+const adminLoginModal = document.getElementById('adminLoginModal') as HTMLDivElement
+const adminLoginForm = document.getElementById('adminLoginForm') as HTMLFormElement
+const cancelLoginBtn = document.getElementById('cancelLoginBtn') as HTMLButtonElement
 
 let currentFilter: string = 'all'
 let editingAppId: string | null = null
@@ -135,15 +222,14 @@ let uploadedImageData: string | null = null
 let currentSort: string = 'default'
 
 // Utility: debounce to limit frequent calls (e.g., search input)
-function debounce<T extends (...args: any[]) => void>(fn: T, delayMs: number): T {
+function debounce<T extends (...args: never[]) => void>(fn: T, delayMs: number): T {
   let timerId: number | undefined
   return function (this: unknown, ...args: unknown[]) {
     if (timerId !== undefined) {
       window.clearTimeout(timerId)
     }
     timerId = window.setTimeout(() => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      fn.apply(this as any, args as any)
+      fn.apply(this as T, args as never[])
     }, delayMs)
   } as unknown as T
 }
@@ -223,7 +309,7 @@ function renderApps() {
 
   const query = (searchBox?.value || '').toLowerCase()
 
-  let filteredApps = apps.filter((app) => {
+  const filteredApps = apps.filter((app) => {
     const matchesCategory = currentFilter === 'all' || app.category === currentFilter
     const matchesSearch =
       app.name.toLowerCase().includes(query) || app.description.toLowerCase().includes(query)
@@ -285,6 +371,19 @@ function renderApps() {
          </a>`
       : ''
 
+    // Cal.com interest button for each project
+    const calInterestBtn = `<button class="btn-cal-interest" data-cal-link="tyler-kuchelmeister-e0drr4/15min" data-cal-config='{"layout":"month_view"}' onclick="event.stopPropagation()">
+      <span>💬</span>
+      <span>Interested?</span>
+    </button>`
+
+    // Admin-only edit/delete buttons
+    const isAuth = isAdminAuthenticated()
+    const adminButtonsHtml = isAuth
+      ? `<button class="btn-icon btn-edit" data-id="${app.id}" title="Edit" onclick="event.stopPropagation()">✏️</button>
+         <button class="btn-icon btn-delete" data-id="${app.id}" title="Delete" onclick="event.stopPropagation()">🗑️</button>`
+      : ''
+
     const datesHtml = (app.builtDate || app.lastUpdated)
       ? `<div class="app-dates">
           ${app.builtDate ? `<span class="date-item">📅 ${formatDate(app.builtDate)}</span>` : ''}
@@ -318,8 +417,8 @@ function renderApps() {
                 <span>→</span>
               </a>
               ${repoLinkHtml}
-              <button class="btn-icon btn-edit" data-id="${app.id}" title="Edit" onclick="event.stopPropagation()">✏️</button>
-              <button class="btn-icon btn-delete" data-id="${app.id}" title="Delete" onclick="event.stopPropagation()">🗑️</button>
+              ${calInterestBtn}
+              ${adminButtonsHtml}
             </div>
           </div>
         </div>
@@ -713,6 +812,53 @@ importFile?.addEventListener('change', (e) => {
   // Reset input so same file can be imported again
   importFile.value = ''
 })
+
+// Admin authentication handlers
+loginBtn?.addEventListener('click', () => {
+  adminLoginModal?.classList.add('active')
+})
+
+cancelLoginBtn?.addEventListener('click', () => {
+  adminLoginModal?.classList.remove('active')
+  adminLoginForm?.reset()
+})
+
+adminLoginModal?.addEventListener('click', (e) => {
+  if (e.target === adminLoginModal) {
+    adminLoginModal.classList.remove('active')
+    adminLoginForm?.reset()
+  }
+})
+
+adminLoginForm?.addEventListener('submit', async (e) => {
+  e.preventDefault()
+
+  const passwordInput = document.getElementById('adminPassword') as HTMLInputElement
+  const password = passwordInput.value
+
+  const hash = await hashPassword(password)
+
+  if (hash === ADMIN_PASSWORD_HASH) {
+    setAdminAuthentication(true)
+    adminLoginModal?.classList.remove('active')
+    adminLoginForm?.reset()
+    showToast('Successfully logged in!', 'success')
+  } else {
+    showToast('Incorrect password', 'error')
+    passwordInput.value = ''
+    passwordInput.focus()
+  }
+})
+
+logoutBtn?.addEventListener('click', () => {
+  if (confirm('Are you sure you want to logout?')) {
+    setAdminAuthentication(false)
+    showToast('Logged out successfully', 'info')
+  }
+})
+
+// Initialize admin UI on page load
+updateAdminUI()
 
 // Initial render
 renderApps()
