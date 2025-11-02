@@ -3,7 +3,13 @@
 // Cal.com TypeScript types
 declare global {
   interface Window {
-    Cal: (action: string, options?: unknown) => void
+    Cal: {
+      (action: 'init', options?: { origin: string }): void
+      (action: 'ui', options?: unknown): void
+      (action: 'showModal', options: { calLink: string; config?: unknown }): void
+      (action: string, options?: unknown): void
+      q?: unknown[]
+    }
   }
 }
 
@@ -23,7 +29,7 @@ type App = {
 }
 
 // Admin authentication
-const ADMIN_PASSWORD_HASH = 'e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a' // SHA-256 hash of "password"
+const ADMIN_PASSWORD_HASH = '2774f88fc3a179a5301d202863a22e05178472bff1d91cd58ca51ee7911ffd7e' // SHA-256 hash - DO NOT COMMIT PLAIN PASSWORD
 const ADMIN_AUTH_KEY = 'tk-dashboard-admin-auth'
 
 async function hashPassword(password: string): Promise<string> {
@@ -857,8 +863,19 @@ logoutBtn?.addEventListener('click', () => {
   }
 })
 
+// Cal.com preload handler to ensure Cal is ready before rendering
+function waitForCal(callback: () => void): void {
+  if (typeof window.Cal !== 'undefined') {
+    callback()
+  } else {
+    setTimeout(() => waitForCal(callback), 100)
+  }
+}
+
 // Initialize admin UI on page load
 updateAdminUI()
 
-// Initial render
-renderApps()
+// Initial render - wait for Cal.com to be ready first
+waitForCal(() => {
+  renderApps()
+})
