@@ -1,4 +1,6 @@
 // App Dashboard logic migrated from original inline script
+   // Import enhanced features
+   import './enhancements.js'
 
 // Cal.com TypeScript types
 declare global {
@@ -310,7 +312,9 @@ function renderApps() {
   const query = (searchBox?.value || '').toLowerCase()
 
   const filteredApps = apps.filter((app) => {
-    const matchesCategory = currentFilter === 'all' || app.category === currentFilter
+    const matchesCategory = currentFilter === 'all' || 
+                               currentFilter === 'featured' && (app as any).featured ||
+                               app.category === currentFilter
     const matchesSearch =
       app.name.toLowerCase().includes(query) || app.description.toLowerCase().includes(query)
     return matchesCategory && matchesSearch
